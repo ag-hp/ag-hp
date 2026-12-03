@@ -2,21 +2,21 @@
   {
     "name": "TRANZIT",
     "description": "Android app with Metro, Cercanías and CRTM alerts",
-    "tags": ["Kotlin", "Compose"]
+    "repo": "ag-hp/tranzit"
   },
   {
     "name": "Agenda",
     "description": "Agenda app with its own GitHub Pages site",
-    "tags": ["Web", "GitHub Pages"]
+    "repo": "ag-hp/agenda"
   },
   {
     "name": "Cosmos Web",
     "description": "Astronomy website with index, content and contact",
-    "tags": ["HTML", "CSS"]
+    "repo": "ag-hp/prac1html_XXXY"
   },
   {
     "name": "JavaFX Practice",
     "description": "MVC in JavaFX with an animated Stage/Scene diagram",
-    "tags": ["JavaFX", "MVC"]
+    "repo": "ag-hp/javafx-practice"
   }
 ]
