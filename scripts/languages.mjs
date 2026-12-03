@@ -1,5 +1,6 @@
 // languages: dos tarjetas en una sola imagen. A la izquierda tus lenguajes (barras de cuadrados que
-// se cargan como una batería) y a la derecha tus proyectos destacados (hasta 4, en scripts/projects.json).
+// se cargan como una batería) y a la derecha tus proyectos destacados (4 sub-bloques con carpeta verde,
+// definidos en scripts/projects.json; sus lenguajes salen solos del repo o los pones tú).
 // Lee el uso real de lenguajes de tus repositorios (no forks). Con INCLUDE_PRIVATE=true cuenta también los privados.
 // Uso: node scripts/languages.mjs          (necesita GITHUB_TOKEN)
 //      node scripts/languages.mjs --demo   (datos de ejemplo para probar)
@@ -29,7 +30,8 @@ const PAD = 24, ROW = 32, CELL = 16, GAP = 6, PITCH = CELL + GAP;
 const SEGMENTS = 12;                                    // cuadrados por barra (la tarjeta es la mitad de ancha)
 const BAR_X = CARD_W - PAD - (SEGMENTS * PITCH - GAP);  // la barra termina donde acaba la tarjeta
 const HEAD = 52;
-const N_SLOTS = 4, ITEM = 58;                           // proyectos destacados: 4 huecos
+const N_SLOTS = 4;                                      // proyectos destacados: 4 sub-bloques
+const BGAP = 12, BH = 106, BW = (CARD_W - 2 * PAD - BGAP) / 2; // cuadrícula 2x2
 const STEP = 0.3;   // segundos entre un bloque y el siguiente (más alto = más lento)
 const FLASH = 0.6;  // duración del parpadeo con el que se enciende cada bloque
 const HOLD = 3;     // segundos que se queda la batería completa antes de vaciarse (de atrás hacia delante)
@@ -37,9 +39,9 @@ const DISSOLVE = 0.9; // segundos que tarda cada bloque en desvanecerse al vacia
 const PAUSE = 1;    // segundos con todo apagado antes de volver a cargar
 
 const THEMES = {
-  dark: { card: '#0d1117', border: '#1f2630', title: '#8b949e', name: '#c9d1d9', empty: '#161b22', chip: '#161b22', chipBorder: '#2a313c',
+  dark: { card: '#0d1117', border: '#1f2630', title: '#8b949e', name: '#c9d1d9', empty: '#161b22', chip: '#161b22', chipBorder: '#2a313c', fBack: '#26a641', fFront: '#39d353', gChip: '#0e2a17', gChipBorder: '#1f6f31', gText: '#56d364',
     high: '#39d353', mid: '#26a641', low: '#006d32' },
-  light: { card: '#ffffff', border: '#d0d7de', title: '#57606a', name: '#24292f', empty: '#ebedf0', chip: '#f6f8fa', chipBorder: '#d0d7de',
+  light: { card: '#ffffff', border: '#d0d7de', title: '#57606a', name: '#24292f', empty: '#ebedf0', chip: '#f6f8fa', chipBorder: '#d0d7de', fBack: '#216e39', fFront: '#30a14e', gChip: '#dafbe1', gChipBorder: '#4ac26b', gText: '#1a7f37',
     high: '#216e39', mid: '#30a14e', low: '#9be9a8' },
 };
 
@@ -82,19 +84,63 @@ function demoLanguages() {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function loadProjects() {
+// Lenguajes de un repo (los 3 con más código), para las etiquetas verdes de cada proyecto.
+async function repoLanguages(repo) {
+  const [owner, name] = String(repo || '').split('/');
+  if (!owner || !name || DEMO || !TOKEN) return [];
   try {
-    const list = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
-    return (Array.isArray(list) ? list : []).filter((p) => p && p.name).slice(0, N_SLOTS);
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { Authorization: `bearer ${TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'languages-card' },
+      body: JSON.stringify({
+        query: 'query($o:String!,$n:String!){repository(owner:$o,name:$n){languages(first:6,orderBy:{field:SIZE,direction:DESC}){edges{node{name}}}}}',
+        variables: { o: owner, n: name },
+      }),
+    });
+    const json = await res.json();
+    const edges = json.data?.repository?.languages?.edges || [];
+    return edges.map((e) => e.node.name).filter((n) => !EXCLUDE.includes(n)).slice(0, 3);
+  } catch (e) {
+    console.warn(`No se pudieron leer los lenguajes de ${repo}: ${e.message}`);
+    return [];
+  }
+}
+
+// scripts/projects.json: name, description y, para las etiquetas, "repo" (automático) o "languages" (a mano).
+async function loadProjects() {
+  let list;
+  try {
+    list = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
   } catch {
     return []; // sin projects.json se dibujan los 4 huecos vacíos
   }
+  list = (Array.isArray(list) ? list : []).filter((p) => p && p.name).slice(0, N_SLOTS);
+  for (const p of list) {
+    p.langs = Array.isArray(p.languages) && p.languages.length ? p.languages : await repoLanguages(p.repo);
+  }
+  return list;
 }
 
 const cut = (str, n) => (str.length > n ? str.slice(0, n - 1).trimEnd() + '…' : str);
 
+function wrap(text, width, maxLines) {
+  const lines = []; let line = '';
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const next = line ? `${line} ${w}` : w;
+    if (next.length <= width) line = next;
+    else { if (line) lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    const last = lines[maxLines - 1];
+    lines[maxLines - 1] = last.length >= width ? cut(last, width) : last + '…';
+  }
+  return lines.map((l) => cut(l, width));
+}
+
 function render(rows, projects, t) {
-  const H = Math.max(HEAD + rows.length * ROW, HEAD + N_SLOTS * ITEM) + PAD - 6;
+  const H = Math.max(HEAD + rows.length * ROW + PAD - 6, HEAD + 2 * BH + BGAP + PAD);
   const X0 = CARD_W + GAP_CARDS; // la tarjeta de proyectos empieza aquí
   const top = rows[0].bytes;
   let rects = '', labels = '';
@@ -116,29 +162,35 @@ function render(rows, projects, t) {
     }
   });
 
-  // proyectos destacados: 4 huecos
+  // proyectos destacados: 4 sub-bloques en cuadrícula 2x2 (arriba izq., arriba der., abajo izq., abajo der.)
+  const FOLDER_BACK = 'M2 6.5C2 5.4 2.9 4.5 4 4.5H9.2L11.5 7H20C21.1 7 22 7.9 22 9V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z';
+  const FOLDER_FRONT = 'M2 10.5C2 9.4 2.9 8.5 4 8.5H20C21.1 8.5 22 9.4 22 10.5V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z';
   let proj = '';
   for (let i = 0; i < N_SLOTS; i++) {
     const p = projects[i];
-    const y0 = HEAD + i * ITEM;
+    const bx = X0 + PAD + (i % 2) * (BW + BGAP);
+    const by = HEAD + Math.floor(i / 2) * (BH + BGAP);
     const delay = (0.3 + i * 0.2).toFixed(2);
     if (!p) {
-      proj += `<g class="p" style="animation-delay:${delay}s"><rect x="${X0 + PAD}" y="${y0 - 6}" width="${CARD_W - 2 * PAD}" height="${ITEM - 14}" rx="8" fill="none" stroke="${t.chipBorder}" stroke-dasharray="4 4"/>` +
-        `<text class="pd" x="${X0 + CARD_W / 2}" y="${y0 + 17}" text-anchor="middle">free slot · edit scripts/projects.json</text></g>`;
+      proj += `<g class="p" style="animation-delay:${delay}s"><rect x="${bx}" y="${by}" width="${BW}" height="${BH}" rx="10" fill="none" stroke="${t.chipBorder}" stroke-dasharray="4 4"/>` +
+        `<text class="pd" x="${bx + BW / 2}" y="${by + BH / 2 - 2}" text-anchor="middle">free slot</text>` +
+        `<text class="pd" x="${bx + BW / 2}" y="${by + BH / 2 + 14}" text-anchor="middle">projects.json</text></g>`;
       continue;
     }
-    let chips = '', xr = X0 + CARD_W - PAD;
-    for (const tag of (p.tags || []).slice(0, 2).reverse()) {
-      const label = cut(String(tag), 14), w = Math.round(label.length * 6.6 + 18);
-      xr -= w;
-      chips += `<rect x="${xr}" y="${y0 - 3}" width="${w}" height="20" rx="10" fill="${t.chip}" stroke="${t.chipBorder}"/>` +
-        `<text class="pc" x="${xr + w / 2}" y="${y0 + 11}" text-anchor="middle">${esc(label)}</text>`;
-      xr -= 6;
+    const folder = `<g transform="translate(${bx + 12} ${by + 12}) scale(0.92)"><path d="${FOLDER_BACK}" fill="${t.fBack}"/><path d="${FOLDER_FRONT}" fill="${t.fFront}"/></g>`;
+    const lines = wrap(p.description || '', 28, 2)
+      .map((l, k) => `<text class="pd" x="${bx + 12}" y="${by + 54 + k * 14}">${esc(l)}</text>`).join('');
+    let chips = '', cx = bx + 12;
+    for (const lang of (p.langs || []).slice(0, 3)) { // lenguajes del proyecto, en verde
+      const label = cut(String(lang), 12), w = Math.round(label.length * 6.1 + 14);
+      if (cx + w > bx + BW - 12) break;
+      chips += `<rect x="${cx}" y="${by + BH - 30}" width="${w}" height="18" rx="9" fill="${t.gChip}" stroke="${t.gChipBorder}"/>` +
+        `<text class="pc" x="${cx + w / 2}" y="${by + BH - 17.5}" text-anchor="middle">${esc(label)}</text>`;
+      cx += w + 6;
     }
     proj += `<g class="p" style="animation-delay:${delay}s">` +
-      `<rect x="${X0 + PAD}" y="${y0 + 1}" width="10" height="10" rx="2.5" fill="${t.high}"/>` +
-      `<text class="pn" x="${X0 + PAD + 20}" y="${y0 + 12}">${esc(cut(String(p.name), 22))}</text>` +
-      `<text class="pd" x="${X0 + PAD + 20}" y="${y0 + 33}">${esc(cut(String(p.description || ''), 50))}</text>${chips}</g>`;
+      `<rect x="${bx}" y="${by}" width="${BW}" height="${BH}" rx="10" fill="${t.chip}" stroke="${t.chipBorder}"/>${folder}` +
+      `<text class="pn" x="${bx + 40}" y="${by + 28}">${esc(cut(String(p.name), 15))}</text>${lines}${chips}</g>`;
   }
 
   // ciclo: carga (izq -> der) -> batería llena -> descarga (der -> izq, desvaneciéndose) -> pausa
@@ -161,9 +213,9 @@ function render(rows, projects, t) {
   const css = `
 .n{font:16px ${mono};fill:${t.name}}
 .h{font:700 12px ${sans};fill:${t.title};letter-spacing:2.4px}
-.pn{font:700 15px ${mono};fill:${t.name}}
-.pd{font:12px ${sans};fill:${t.title}}
-.pc{font:11px ${mono};fill:${t.name}}
+.pn{font:700 13px ${mono};fill:${t.name}}
+.pd{font:11px ${sans};fill:${t.title}}
+.pc{font:10px ${mono};fill:${t.gText}}
 .s{animation-duration:${CYCLE.toFixed(2)}s;animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:backwards}
 .p{animation:pin .5s ease-out backwards}
 @keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -194,6 +246,6 @@ const rows = [...bytes.entries()].map(([name, b]) => ({ name, bytes: b }))
   .sort((a, b) => b.bytes - a.bytes).slice(0, MAX_ROWS);
 if (!rows.length) throw new Error('No se encontró ningún lenguaje en tus repositorios.');
 mkdirSync(OUT, { recursive: true });
-const projects = loadProjects();
+const projects = await loadProjects();
 for (const name of ['dark', 'light']) writeFileSync(join(OUT, `languages-${name}.svg`), render(rows, projects, THEMES[name]));
 console.log(`languages | ${DEMO ? '(demo)' : USER} | repos ${INCLUDE_PRIVATE ? 'públicos y privados' : 'públicos'} | ${rows.map((r) => r.name).join(', ')} | ${projects.length} proyectos`);
