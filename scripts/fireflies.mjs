@@ -1,26 +1,27 @@
-// fireflies: gráfico de contribuciones con luciérnagas parpadeantes para el README de perfil.
+// fireflies: tarjeta con tus commits del último año y luciérnagas parpadeantes (README de perfil).
 // Uso: node scripts/fireflies.mjs          (necesita GITHUB_TOKEN)
 //      node scripts/fireflies.mjs --demo   (datos aleatorios para probar)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const USER = process.env.GITHUB_USER || process.env.GITHUB_REPOSITORY_OWNER || 'ag-hp';
+const USER = process.env.GITHUB_USER || process.env.GITHUB_REPOSITORY_OWNER || 'tu-usuario';
 const TOKEN = process.env.GITHUB_TOKEN;
 const OUT = process.env.OUTPUT_DIR || 'dist';
 const DEMO = process.argv.includes('--demo');
 
-const CELL = 10, GAP = 3, PITCH = CELL + GAP, LEFT = 6, TOP = 6;
+const CELL = 10, GAP = 3, PITCH = CELL + GAP;
+const PAD = 28, LEFT = PAD, TOP = 52; // margen de la tarjeta y altura de la cabecera
 
 const THEMES = {
-  dark: { text: '#8b949e', scan: '#39d353',
+  dark: { card: '#0d1117', border: '#1f2630', title: '#8b949e',
     levels: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] },
-  light: { text: '#57606a', scan: '#30a14e',
+  light: { card: '#ffffff', border: '#d0d7de', title: '#57606a',
     levels: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'] },
 };
 const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
 async function fetchWeeks() {
-  const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
+  const query = `query($login:String!){user(login:$login){contributionsCollection{totalCommitContributions contributionCalendar{
     weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}`;
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -31,10 +32,12 @@ async function fetchWeeks() {
   if (!res.ok || json.errors || !json.data?.user) {
     throw new Error('Error al consultar GitHub: ' + JSON.stringify(json.errors || json.message || res.status));
   }
-  return json.data.user.contributionsCollection.contributionCalendar.weeks.map((w) =>
+  const col = json.data.user.contributionsCollection;
+  const weeks = col.contributionCalendar.weeks.map((w) =>
     w.contributionDays.map((d) => ({
       date: d.date, count: d.contributionCount, weekday: d.weekday, level: LEVEL[d.contributionLevel] ?? 0,
     })));
+  return { weeks, commits: col.totalCommitContributions };
 }
 
 function demoWeeks() {
@@ -59,9 +62,9 @@ function demoWeeks() {
 
 const hash = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 
-function render(weeks, t) {
+function render(weeks, t, commits) {
   const graphW = weeks.length * PITCH - GAP;
-  const W = LEFT + graphW + 6, H = TOP + 7 * PITCH - GAP + 6;
+  const W = LEFT + graphW + PAD, H = TOP + 7 * PITCH - GAP + PAD;
   let cols = '', i = 0;
 
   weeks.forEach((days, w) => {
@@ -85,6 +88,7 @@ function render(weeks, t) {
 
   const L = t.levels;
   const css = `
+.h{font:700 12px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:${t.title};letter-spacing:2.4px}
 .f{animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-name:fly}
 .f.l1{animation-name:fly,glow1}.f.l2{animation-name:fly,glow2}.f.l3{animation-name:fly,glow3}
 @keyframes fly{0%,100%{opacity:.15}45%{opacity:1}}
@@ -93,18 +97,25 @@ function render(weeks, t) {
 @keyframes glow3{0%,100%{fill:${L[3]}}45%{fill:${L[4]}}}
 @media (prefers-reduced-motion:reduce){.f{animation:none!important}}`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="fireflies: contribuciones de ${USER} en el último año">
-<title>fireflies · contribuciones de ${USER}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="fireflies: ${commits.toLocaleString('en-US')} commits de ${USER} en el último año">
+<title>fireflies · ${commits.toLocaleString('en-US')} commits de ${USER}</title>
 <style>${css}</style>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="${t.card}" stroke="${t.border}"/>
+<text class="h" x="${PAD}" y="36">${commits.toLocaleString('en-US')} COMMITS</text>
 ${cols}
 </svg>`;
 }
 
 if (!DEMO && !TOKEN) { console.error('Falta GITHUB_TOKEN (o usa --demo).'); process.exit(1); }
-const weeks = DEMO ? demoWeeks() : await fetchWeeks();
+let weeks, commits;
+if (DEMO) {
+  weeks = demoWeeks();
+  commits = weeks.flat().reduce((n, d) => n + d.count, 0);
+} else {
+  ({ weeks, commits } = await fetchWeeks());
+}
 mkdirSync(OUT, { recursive: true });
 for (const name of ['dark', 'light']) {
-  writeFileSync(join(OUT, `fireflies-${name}.svg`), render(weeks, THEMES[name]));
+  writeFileSync(join(OUT, `fireflies-${name}.svg`), render(weeks, THEMES[name], commits));
 }
-const total = weeks.flat().reduce((n, d) => n + d.count, 0);
-console.log(`fireflies | Usuario: ${DEMO ? '(demo)' : USER} | ${total} contribuciones en ${weeks.length} semanas | SVG en ${OUT}/`);
+console.log(`fireflies | Usuario: ${DEMO ? '(demo)' : USER} | ${commits} commits en ${weeks.length} semanas | SVG en ${OUT}/`);
