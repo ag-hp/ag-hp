@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/languages.mjs
+      - scripts/projects.json
       - .github/workflows/languages.yml
 
 permissions:
@@ -31,6 +32,8 @@ jobs:
         run: node scripts/languages.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LANGUAGES_TOKEN: ${{ secrets.LANGUAGES_TOKEN }}
+          INCLUDE_PRIVATE: "true"
           GITHUB_USER: ${{ github.repository_owner }}
 
       - name: Publicar en la rama languages
