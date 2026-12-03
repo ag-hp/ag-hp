@@ -65,6 +65,7 @@
 
 ---
 
+<!-- Languages and Proyects -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
@@ -73,8 +74,7 @@
   </picture>
 </p>
 
----
-
+<!-- Commits -->
 <p align="center">
   <a href="https://github.com/ag-hp">
     <picture>
