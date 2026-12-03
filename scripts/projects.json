@@ -1,0 +1,22 @@
+[
+  {
+    "name": "TRANZIT",
+    "description": "Android app with Metro, Cercanías and CRTM alerts",
+    "tags": ["Kotlin", "Compose"]
+  },
+  {
+    "name": "Agenda",
+    "description": "Agenda app with its own GitHub Pages site",
+    "tags": ["Web", "GitHub Pages"]
+  },
+  {
+    "name": "Cosmos Web",
+    "description": "Astronomy website with index, content and contact",
+    "tags": ["HTML", "CSS"]
+  },
+  {
+    "name": "JavaFX Practice",
+    "description": "MVC in JavaFX with an animated Stage/Scene diagram",
+    "tags": ["JavaFX", "MVC"]
+  }
+]
