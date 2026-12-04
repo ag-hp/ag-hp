@@ -149,7 +149,7 @@ const SANS = "-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif";
 const frame = (t, H) => `<rect x="0.5" y="0.5" width="${CARD_W - 1}" height="${H - 1}" rx="14" fill="${t.card}" stroke="${t.border}"/>`;
 
 // ---- tarjeta de lenguajes (izquierda) --------------------------------------------
-function languagesSvg(rows, t, H) {
+function languagesSvg(rows, t, H, offsetY = 0, viewportHeight = H) {
   const top = rows[0].bytes;
   let rects = '', labels = '';
   rows.forEach((r, ri) => {
@@ -192,7 +192,7 @@ function languagesSvg(rows, t, H) {
 ${frames}@media (prefers-reduced-motion:reduce){.s{animation:none!important}}`;
 
   const W2 = CARD_W + GAP_CARDS; // la imagen incluye el hueco de 20 px hasta la tarjeta de proyectos
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W2} ${H}" width="${W2}" height="${H}" role="img" aria-label="languages: lenguajes más usados por ${USER}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${offsetY} ${W2} ${viewportHeight}" width="${W2}" height="${viewportHeight}" role="img" aria-label="languages: lenguajes más usados por ${USER}">
 <title>languages · ${USER}</title>
 <style>${css}</style>
 ${frame(t, H)}
@@ -211,7 +211,7 @@ function projectTile(i, p, t, H) {
   const vx = col * COL_W, vy = row === 0 ? 0 : ROW1;      // trozo de la tarjeta que enseña esta pieza
   const vw = COL_W, vh = row === 0 ? ROW1 : H - ROW1;
   const bx = PAD + col * (BW + BGAP), by = HEAD + row * (BH + BGAP);
-  const delay = (0.3 + i * 0.15).toFixed(2);
+  const delay = (0.3 + i * 0.2).toFixed(2);
 
   let block;
   if (!p) {
@@ -270,8 +270,11 @@ const H = cardHeight(rows);
 mkdirSync(OUT, { recursive: true });
 for (const name of ['dark', 'light']) {
   writeFileSync(join(OUT, `languages-${name}.svg`), languagesSvg(rows, THEMES[name], H));
+  // Las dos filas del README usan el mismo corte que las tarjetas de proyectos.
+  writeFileSync(join(OUT, `languages-top-${name}.svg`), languagesSvg(rows, THEMES[name], H, 0, ROW1));
+  writeFileSync(join(OUT, `languages-bottom-${name}.svg`), languagesSvg(rows, THEMES[name], H, ROW1, H - ROW1));
   for (let i = 0; i < N_SLOTS; i++) {
     writeFileSync(join(OUT, `project-${i + 1}-${name}.svg`), projectTile(i, projects[i], THEMES[name], H));
   }
 }
-console.log(`languages | ${DEMO ? '(demo)' : USER} | repos ${INCLUDE_PRIVATE ? 'públicos y privados' : 'públicos'} | ${rows.map((r) => r.name).join(', ')} | ${projects.length} proyectos | 1 + ${N_SLOTS} SVG por tema`);
+console.log(`languages | ${DEMO ? '(demo)' : USER} | repos ${INCLUDE_PRIVATE ? 'públicos y privados' : 'públicos'} | ${rows.map((r) => r.name).join(', ')} | ${projects.length} proyectos | ${3 + N_SLOTS} SVG por tema`);
