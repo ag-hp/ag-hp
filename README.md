@@ -65,23 +65,18 @@
 
 ---
 
-<!-- Languages and Proyects -->
-<div>
-  <a href="https://github.com/ag-hp/ag-hp" target="_blank">
-    <picture>
-      <source
-        media="(prefers-color-scheme: dark)"
-        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
-      <source
-        media="(prefers-color-scheme: light)"
-        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-light.svg">
-      <img
-        width="100%"
-        alt="Programming Languages and Featured Projects"
-        src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
-    </picture>
-  </a>
-</div>
+<!-- Languages and Featured Projects -->
+<table width="100%">
+  <tr>
+    <td rowspan="2" width="51%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/refs/heads/languages/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/refs/heads/languages/languages-light.svg"><img width="100%" alt="Programming Languages" src="https://raw.githubusercontent.com/ag-hp/ag-hp/refs/heads/languages/languages-dark.svg"></picture></td>
+    <td width="24.5%" valign="top"><a href="https://github.com/ag-hp/tranzit"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-1-light.svg"><img width="100%" alt="TRANZIT" src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-1-dark.svg"></picture></a></td>
+    <td width="24.5%" valign="top"><a href="https://github.com/ag-hp/agenda"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-2-light.svg"><img width="100%" alt="Agenda" src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-2-dark.svg"></picture></a></td>
+  </tr>
+  <tr>
+    <td valign="top"><a href="https://github.com/ag-hp/prac1html_XXXY"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-3-light.svg"><img width="100%" alt="Cosmos Web" src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-3-dark.svg"></picture></a></td>
+    <td valign="top"><a href="https://github.com/ag-hp/javafx-practice"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-4-light.svg"><img width="100%" alt="JavaFX Practice" src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/project-4-dark.svg"></picture></a></td>
+  </tr>
+</table>
 
 <br>
 
