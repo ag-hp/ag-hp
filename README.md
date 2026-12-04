@@ -66,29 +66,37 @@
 ---
 
 <!-- Languages and Proyects -->
-<!-- Languages and Projects -->
 <div>
-  <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-light.svg">
-    <img
-      width="100%"
-      alt="Programming Languages and Featured Projects"
-      src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
-  </picture>
+  <a href="https://github.com/ag-hp/ag-hp" target="_blank">
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-light.svg">
+      <img
+        width="100%"
+        alt="Programming Languages and Featured Projects"
+        src="https://raw.githubusercontent.com/ag-hp/ag-hp/languages/languages-dark.svg">
+    </picture>
+  </a>
 </div>
 
 <!-- Commits -->
 <p align="center">
   <a href="https://github.com/ag-hp">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-light.svg">
-      <img alt="fireflies: contribuciones de ag-hp" src="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-dark.svg" width="830">
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-dark.svg">
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-light.svg">
+      <img
+        alt="fireflies: contribuciones de ag-hp"
+        src="https://raw.githubusercontent.com/ag-hp/ag-hp/fireflies/fireflies-dark.svg"
+        width="100%">
     </picture>
   </a>
 </p>
