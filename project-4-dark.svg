@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="215 164 215 136" width="215" height="136" role="img" aria-label="featured project: JavaFX Practice">
+<title>JavaFX Practice</title>
+<style>
+.h{font:700 12px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#8b949e;letter-spacing:2.4px}
+.pn{font:700 13px ui-monospace,SFMono-Regular,'JetBrains Mono','DejaVu Sans Mono',Consolas,monospace;fill:#c9d1d9}
+.pd{font:11px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#8b949e}
+.pc{font:10px ui-monospace,SFMono-Regular,'JetBrains Mono','DejaVu Sans Mono',Consolas,monospace;fill:#56d364}
+.p{animation:pin .5s ease-out backwards}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.p{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="429" height="299" rx="14" fill="#0d1117" stroke="#1f2630"/>
+
+<g class="p" style="animation-delay:0.90s"><rect x="221" y="170" width="185" height="106" rx="10" fill="#161b22" stroke="#2a313c"/><g transform="translate(233 182) scale(0.92)"><path d="M2 6.5C2 5.4 2.9 4.5 4 4.5H9.2L11.5 7H20C21.1 7 22 7.9 22 9V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z" fill="#26a641"/><path d="M2 10.5C2 9.4 2.9 8.5 4 8.5H20C21.1 8.5 22 9.4 22 10.5V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z" fill="#39d353"/></g><text class="pn" x="261" y="198">JavaFX Practice</text><text class="pd" x="233" y="224">MVC in JavaFX with an</text><text class="pd" x="233" y="238">animated Stage/Scene diagram</text></g>
+</svg>
