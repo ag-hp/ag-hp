@@ -28,6 +28,7 @@
 <p align="center">
   <img alt="Java" src="https://custom-icon-badges.demolab.com/badge/Java-007396.svg?logo=java&logoColor=white">
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-6DB33F.svg?logo=springboot&logoColor=white">
+  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-BC2025.svg?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMTYgMTB2MTJzLTgtMi04LTExdi0xYzAtLjczLjQtMS4zNyAxLTEuNzJsMS4yNS43MkwxMiA4bDEuNzUgMUwxNSA4LjI4Yy42LjM1IDEgLjk5IDEgMS43Mm0tNC0zLjVsMS43NSAxbDEuNTItLjg3Yy0uNTUtLjk3LTEuMzYtMS42OS0yLjMtMS45OEEyLjk5NiAyLjk5NiAwIDAgMCAxMCAydjJjLjQ0IDAgLjguMjkuOTQuNjljLS45MS4zMS0xLjY4IDEuMDEtMi4yMSAxLjk0bDEuNTIuODd6Ii8%2BPC9zdmc%2B">
   <img alt="Maven" src="https://img.shields.io/badge/Maven-C71A36.svg?logo=apachemaven&logoColor=white">
   <img alt="Gradle" src="https://img.shields.io/badge/Gradle-02303A.svg?logo=gradle&logoColor=white">
   <img alt="JavaFX" src="https://custom-icon-badges.demolab.com/badge/JavaFX-5382A1.svg?logo=java&logoColor=white">
@@ -42,7 +43,7 @@
   <img alt="SketchUp" src="https://img.shields.io/badge/SketchUp-005F9E.svg?logo=sketchup&logoColor=white">
   <img alt="IntelliJ IDEA" src="https://img.shields.io/badge/IntelliJ%20IDEA-000000.svg?logo=intellijidea&logoColor=white">
   <img alt="Android Studio" src="https://img.shields.io/badge/Android%20Studio-3DDC84.svg?logo=androidstudio&logoColor=white">
-  <img alt="Visual Studio Code" src="https://img.shields.io/badge/Visual%20Studio%20Code-007ACC.svg?logo=visualstudiocode&logoColor=white">
+  <img alt="Visual Studio Code" src="https://custom-icon-badges.demolab.com/badge/Visual%20Studio%20Code-007ACC.svg?logo=visual-studio-code&logoColor=white">
   <img alt="Arduino" src="https://img.shields.io/badge/Arduino-00979D.svg?logo=arduino&logoColor=white">
   <img alt="Git" src="https://img.shields.io/badge/Git-F05033.svg?logo=git&logoColor=white">
   <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717.svg?logo=github&logoColor=white">
@@ -54,6 +55,7 @@
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-FFCA28.svg?logo=firebase&logoColor=black">
   <img alt="AWS" src="https://custom-icon-badges.demolab.com/badge/AWS-FF9900.svg?logo=aws&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED.svg?logo=docker&logoColor=white">
+  <img alt="Jenkins" src="https://img.shields.io/badge/Jenkins-D24939.svg?logo=jenkins&logoColor=white">
   <img alt="Windows" src="https://custom-icon-badges.demolab.com/badge/Windows-0078D6.svg?logo=windows11&logoColor=white">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624.svg?logo=linux&logoColor=black">
   <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84.svg?logo=android&logoColor=white">
