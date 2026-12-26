@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 164 215 136" width="215" height="136" role="img" aria-label="featured project: Cosmos Web">
+<title>Cosmos Web</title>
+<style>
+.h{font:700 12px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a;letter-spacing:2.4px}
+.pn{font:700 13px ui-monospace,SFMono-Regular,'JetBrains Mono','DejaVu Sans Mono',Consolas,monospace;fill:#24292f}
+.pd{font:11px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#57606a}
+.pc{font:10px ui-monospace,SFMono-Regular,'JetBrains Mono','DejaVu Sans Mono',Consolas,monospace;fill:#1a7f37}
+.p{animation:pin .5s ease-out backwards}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.p{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="429" height="299" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+<g class="p" style="animation-delay:0.70s"><rect x="24" y="170" width="185" height="106" rx="10" fill="#f6f8fa" stroke="#d0d7de"/><g transform="translate(36 182) scale(0.92)"><path d="M2 6.5C2 5.4 2.9 4.5 4 4.5H9.2L11.5 7H20C21.1 7 22 7.9 22 9V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z" fill="#216e39"/><path d="M2 10.5C2 9.4 2.9 8.5 4 8.5H20C21.1 8.5 22 9.4 22 10.5V18.5C22 19.6 21.1 20.5 20 20.5H4C2.9 20.5 2 19.6 2 18.5Z" fill="#30a14e"/></g><text class="pn" x="64" y="198">Cosmos Web</text><text class="pd" x="36" y="224">Astronomy website with</text><text class="pd" x="36" y="238">index, content and contact</text></g>
+</svg>
